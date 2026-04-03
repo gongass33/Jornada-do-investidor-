@@ -3,183 +3,224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jornada do Investidor</title>
+<title>Jornada do Investidor — Aprende dinheiro por temporadas</title>
+<meta name="description" content="Aprende a mexer com dinheiro, a investir com consciência e a construir bases sólidas para o futuro, por episódios e ao teu ritmo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Syne:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#06060E;--bg2:#0B0B18;--bg3:#0F0F20;
-  --gold:#C9A84C;--gold-l:#E8C96A;--gold-d:#7A6230;
-  --text:#DDD8CE;--muted:#5A5670;--dim:#2A2740;
-  --white:#F0ECE4;
+  --bg:#05050D;--bg2:#09091A;--bg3:#0D0D22;--bg4:#111128;
+  --gold:#C9A84C;--gold-l:#E8C96A;--gold-d:#7A6230;--gold-glow:rgba(201,168,76,.08);
+  --text:#D8D4CA;--muted:#5A566E;--dim:#242236;
+  --white:#EDE9E0;
   --c1:#C9A84C;--c2:#4A90C4;--c3:#6BAF7A;--c4:#C47A6A;--c5:#8B72C8;--cb:#A855F7;
-  --radius:10px;
+  --green:#3DAB7F;
+  --r:10px;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;font-size:14px;line-height:1.6;overflow-x:hidden;min-height:100vh}
+html{scroll-behavior:smooth;font-size:14px}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;line-height:1.65;overflow-x:hidden;min-height:100vh}
+
+/* GRAIN */
 body::after{content:'';position:fixed;inset:0;z-index:1000;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-  opacity:.28}
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  opacity:.32}
 
 /* ── HEADER ── */
-header{position:sticky;top:0;z-index:900;height:56px;display:flex;align-items:center;gap:16px;
-  padding:0 2.5rem;background:rgba(6,6,14,.92);backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(201,168,76,.1)}
-.h-mark{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--gold);
+header{position:sticky;top:0;z-index:900;height:54px;display:flex;align-items:center;gap:14px;
+  padding:0 2.5rem;background:rgba(5,5,13,.93);backdrop-filter:blur(22px);
+  border-bottom:1px solid rgba(201,168,76,.09)}
+.h-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.h-mark{width:27px;height:27px;border-radius:50%;border:1.5px solid var(--gold);
   display:flex;align-items:center;justify-content:center;
-  font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--gold);flex-shrink:0}
-.h-name{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--gold)}
+  font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:600;color:var(--gold);flex-shrink:0}
+.h-name{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--gold);letter-spacing:.2px}
 .h-nav{display:flex;gap:1.25rem;margin-left:auto}
 .h-nav a{font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:.7px;
   text-transform:uppercase;transition:color .2s;white-space:nowrap}
 .h-nav a:hover{color:var(--gold)}
-.h-prog{display:flex;align-items:center;gap:9px;margin-left:1.25rem}
-.h-bar{width:90px;height:2px;background:rgba(201,168,76,.15);border-radius:1px;overflow:hidden}
+.h-prog-wrap{display:flex;align-items:center;gap:8px;margin-left:1.25rem;flex-shrink:0}
+.h-bar{width:80px;height:2px;background:rgba(201,168,76,.14);border-radius:1px;overflow:hidden}
 .h-fill{height:100%;background:var(--gold);border-radius:1px;transition:width .8s ease}
-.h-pct{font-size:11px;color:var(--gold);min-width:26px;text-align:right}
+.h-pct{font-size:11px;color:var(--gold);min-width:24px;text-align:right;font-weight:600}
 
 /* ── HERO ── */
-.hero{display:grid;grid-template-columns:1fr 220px;gap:4rem;align-items:center;
+.hero{display:grid;grid-template-columns:1fr 210px;gap:3.5rem;align-items:center;
   max-width:1100px;margin:0 auto;padding:5rem 2.5rem 4rem}
 @media(max-width:740px){.hero{grid-template-columns:1fr;padding:3rem 1.5rem 2.5rem}
-  .hero-coin{display:flex;justify-content:center}}
-.h-eyebrow{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:1.2rem}
-.h-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,54px);font-weight:700;
-  line-height:1.08;color:var(--white);margin-bottom:1.2rem}
-.h-title em{color:var(--gold);font-style:normal}
-.h-sub{font-size:14px;color:var(--muted);line-height:1.8;max-width:400px;margin-bottom:2rem}
-.h-prow{display:flex;align-items:center;gap:12px;margin-bottom:.4rem}
-.h-pbar{flex:1;max-width:240px;height:3px;background:rgba(201,168,76,.15);border-radius:2px;overflow:hidden}
-.h-pfill{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold-l));border-radius:2px;transition:width .9s cubic-bezier(.4,0,.2,1)}
-.h-ppct{font-size:13px;font-weight:600;color:var(--gold)}
-.h-hint{font-size:11px;color:var(--muted)}
-.hero-coin{display:flex;justify-content:center;align-items:center;position:relative}
-.coin-halo{position:absolute;width:185px;height:185px;border-radius:50%;
-  background:radial-gradient(circle,rgba(201,168,76,.1) 0%,transparent 70%);
-  pointer-events:none;animation:hp 4s ease-in-out infinite}
-@keyframes hp{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+  .hero-right{display:flex;justify-content:center}}
+.hero-eyebrow{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);opacity:.68;margin-bottom:1.1rem}
+.hero-h{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,52px);font-weight:700;
+  line-height:1.07;color:var(--white);margin-bottom:1.1rem}
+.hero-h em{color:var(--gold);font-style:normal}
+.hero-sub{font-size:13.5px;color:var(--muted);line-height:1.85;max-width:390px;margin-bottom:1.75rem}
+.hero-prow{display:flex;align-items:center;gap:11px;margin-bottom:.4rem}
+.hero-pbar{flex:1;max-width:230px;height:3px;background:rgba(201,168,76,.14);border-radius:2px;overflow:hidden}
+.hero-pfill{height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold-l));
+  border-radius:2px;transition:width .9s cubic-bezier(.4,0,.2,1)}
+.hero-ppct{font-size:13px;font-weight:600;color:var(--gold)}
+.hero-hint{font-size:11px;color:var(--muted)}
 
-/* ── LEARN BLOCKS ── */
-.learn{background:var(--bg2);border-top:1px solid rgba(201,168,76,.07);border-bottom:1px solid rgba(201,168,76,.07);padding:2.5rem}
+/* COIN */
+.coin-wrap{position:relative;display:flex;justify-content:center;align-items:center}
+.coin-halo{position:absolute;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,.09) 0%,transparent 70%);
+  animation:chp 4s ease-in-out infinite}
+@keyframes chp{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.07);opacity:1}}
+
+/* ── LEARN SECTION ── */
+.learn-wrap{background:var(--bg2);border-top:1px solid rgba(201,168,76,.07);border-bottom:1px solid rgba(201,168,76,.07);padding:2.5rem}
 .learn-inner{max-width:1100px;margin:0 auto}
-.learn-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--white);margin-bottom:1.25rem}
-.learn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
-.learn-item{background:var(--bg3);border:1px solid rgba(255,255,255,.05);border-radius:var(--radius);padding:14px 16px}
-.li-icon{font-size:18px;margin-bottom:6px}
-.li-title{font-size:12px;font-weight:600;color:var(--white);margin-bottom:3px}
-.li-sub{font-size:11px;color:var(--muted);line-height:1.5}
+.section-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);opacity:.6;margin-bottom:1rem}
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:9px}
+.lcard{background:var(--bg3);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);padding:14px 15px;transition:border-color .2s}
+.lcard:hover{border-color:rgba(201,168,76,.18)}
+.lcard-icon{font-size:17px;margin-bottom:6px}
+.lcard-title{font-size:12px;font-weight:600;color:var(--white);margin-bottom:3px}
+.lcard-sub{font-size:11px;color:var(--muted);line-height:1.5}
 
 /* ── METHOD ── */
-.method{max-width:1100px;margin:0 auto;padding:2.5rem 2.5rem 0}
-.method-row{display:flex;flex-wrap:wrap;gap:0}
-.mstep{flex:1;min-width:160px;padding:1.25rem 1.5rem;border-right:1px solid rgba(255,255,255,.04)}
+.method-wrap{max-width:1100px;margin:0 auto;padding:2.5rem 2.5rem 0}
+.method-row{display:flex;flex-wrap:wrap}
+.mstep{flex:1;min-width:150px;padding:1.1rem 1.35rem;
+  border-right:1px solid rgba(255,255,255,.04);position:relative}
 .mstep:last-child{border-right:none}
-.mnum{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:rgba(201,168,76,.12);line-height:1;margin-bottom:.4rem}
-.mtitle{font-size:12px;font-weight:600;color:var(--white);margin-bottom:.2rem}
-.msub{font-size:11px;color:var(--muted);line-height:1.5}
+.mstep::before{content:attr(data-n);
+  font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;
+  color:rgba(201,168,76,.11);display:block;line-height:1;margin-bottom:.35rem}
+.mstep-title{font-size:12px;font-weight:600;color:var(--white);margin-bottom:.15rem}
+.mstep-sub{font-size:11px;color:var(--muted);line-height:1.5}
 
 /* ── TABS ── */
 .tabs-wrap{max-width:1100px;margin:0 auto;padding:2rem 2.5rem 0}
 .tabs{display:flex;gap:.4rem;flex-wrap:wrap}
-.tab{padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.07);
+.tab{padding:5px 13px;border-radius:20px;border:1px solid rgba(255,255,255,.07);
   background:transparent;color:var(--muted);font-family:'Syne',sans-serif;
-  font-size:11px;letter-spacing:.5px;cursor:pointer;transition:all .2s;white-space:nowrap}
+  font-size:11px;letter-spacing:.5px;cursor:pointer;transition:all .18s;white-space:nowrap}
 .tab:hover{border-color:rgba(201,168,76,.3);color:var(--text)}
-.tab.active{background:rgba(201,168,76,.1);border-color:rgba(201,168,76,.4);color:var(--gold)}
+.tab.active{background:rgba(201,168,76,.1);border-color:rgba(201,168,76,.38);color:var(--gold)}
 
 /* ── MAIN ── */
-main{max-width:1100px;margin:0 auto;padding:2rem 2.5rem 5rem}
-@media(max-width:740px){.tabs-wrap,.method{padding-left:1.5rem;padding-right:1.5rem}main{padding:1.5rem 1.5rem 4rem}}
+main{max-width:1100px;margin:0 auto;padding:2.25rem 2.5rem 5rem}
+@media(max-width:740px){.tabs-wrap,.method-wrap{padding-left:1.5rem;padding-right:1.5rem}
+  main{padding:1.75rem 1.5rem 4rem}}
 
 /* ── SECTION ── */
 .sec{margin-bottom:3.5rem}
 .sec.hidden{display:none}
-.s-hdr{display:flex;align-items:baseline;gap:12px;margin-bottom:.75rem;flex-wrap:wrap}
-.s-badge{font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;padding:3px 10px;border-radius:20px}
-.s-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--white)}
-.s-count{margin-left:auto;font-size:11px;color:var(--muted)}
-.s-done{font-size:10px;padding:2px 9px;border-radius:20px;background:rgba(61,171,127,.12);color:#3dab7f;display:none}
-.s-note{font-size:12px;color:var(--muted);border-left:2px solid rgba(201,168,76,.2);padding-left:12px;margin-bottom:1rem;line-height:1.6}
-.s-progbar{height:2px;background:rgba(255,255,255,.04);border-radius:1px;overflow:hidden;margin-bottom:1.5rem}
+.s-hdr{display:flex;align-items:center;gap:11px;margin-bottom:.65rem;flex-wrap:wrap}
+.s-badge{font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;
+  padding:3px 10px;border-radius:20px;flex-shrink:0}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--white)}
+.s-count{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
+.s-done{font-size:10px;padding:2px 9px;border-radius:20px;
+  background:rgba(61,171,127,.12);color:var(--green);display:none;flex-shrink:0}
+.s-note{font-size:12px;color:var(--muted);border-left:2px solid rgba(201,168,76,.18);
+  padding-left:11px;margin-bottom:.9rem;line-height:1.65}
+.s-goal{font-size:11px;color:var(--muted);opacity:.7;margin-bottom:1rem;font-style:italic}
+.s-progbar{height:2px;background:rgba(255,255,255,.04);border-radius:1px;overflow:hidden;margin-bottom:1.4rem}
 .s-progfill{height:100%;border-radius:1px;transition:width .6s ease}
 
-/* sub-label for T5 */
-.sub-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);
-  margin:1.5rem 0 .75rem;padding-left:2px;border-left:2px solid rgba(255,255,255,.08);padding-left:10px}
+/* sub-section label (T5) */
+.sub-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);
+  margin:1.5rem 0 .75rem;padding-left:10px;border-left:2px solid rgba(255,255,255,.07)}
 
-/* ── GRID ── */
-.eps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:12px}
+/* ── EPISODE GRID ── */
+.eps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:11px}
 
-/* ── CARD ── */
-.ep-card{background:var(--bg2);border:1px solid rgba(255,255,255,.05);border-radius:var(--radius);
+/* ── EPISODE CARD ── */
+.ep-card{background:var(--bg2);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);
   overflow:hidden;display:flex;flex-direction:column;
-  transition:transform .2s,border-color .2s,box-shadow .2s}
-.ep-card:hover{transform:translateY(-3px);border-color:rgba(201,168,76,.2);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+  transition:transform .2s,border-color .22s,box-shadow .22s}
+.ep-card:hover{transform:translateY(-2px);border-color:rgba(201,168,76,.18);box-shadow:0 6px 28px rgba(0,0,0,.38)}
 .ep-card.done{border-color:rgba(61,171,127,.22)}
-.ep-stripe{height:2.5px;flex-shrink:0}
-.ep-body{padding:14px 16px;display:flex;flex-direction:column;flex:1}
-.ep-num{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-.ep-title{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--white);line-height:1.3;margin-bottom:4px}
-.ep-ch{font-size:11px;color:var(--muted);margin-bottom:8px}
-.ep-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
-.ep-tag{font-size:9px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;padding:2px 7px;border-radius:3px}
-.ep-desc{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:13px;flex:1}
-.ep-btns{display:flex;gap:7px;margin-top:auto}
-.btn-open{font-size:11px;font-family:'Syne',sans-serif;padding:6px 13px;border-radius:5px;
-  border:1px solid rgba(201,168,76,.3);background:rgba(201,168,76,.07);color:var(--gold);
-  text-decoration:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:4px}
-.btn-open:hover{background:rgba(201,168,76,.15);border-color:rgba(201,168,76,.6)}
-.btn-seen{font-size:11px;font-family:'Syne',sans-serif;padding:6px 13px;border-radius:5px;
+.ep-stripe{height:2px;flex-shrink:0}
+.ep-body{padding:13px 15px;display:flex;flex-direction:column;flex:1}
+.ep-meta-top{display:flex;align-items:center;gap:6px;margin-bottom:7px;flex-wrap:wrap}
+.ep-num{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.ep-diff{font-size:9px;padding:1px 6px;border-radius:3px;font-weight:600;letter-spacing:.5px}
+.ep-title{font-family:'Cormorant Garamond',serif;font-size:14.5px;font-weight:600;
+  color:var(--white);line-height:1.3;margin-bottom:3px}
+.ep-ch{font-size:11px;color:var(--muted);margin-bottom:7px}
+.ep-cats{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.ep-cat{font-size:9px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:2px 6px;border-radius:3px}
+.ep-desc{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.ep-outcome{font-size:10.5px;color:var(--muted);opacity:.75;line-height:1.5;
+  padding:7px 9px;background:rgba(255,255,255,.03);border-radius:5px;margin-bottom:11px;flex:1}
+.ep-outcome strong{color:rgba(201,168,76,.6);font-weight:600}
+.ep-btns{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+.btn-ver{font-size:11px;font-family:'Syne',sans-serif;padding:6px 13px;border-radius:5px;
+  border:1px solid rgba(201,168,76,.28);background:rgba(201,168,76,.06);color:var(--gold);
+  text-decoration:none;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.btn-ver:hover{background:rgba(201,168,76,.14);border-color:rgba(201,168,76,.6)}
+.btn-seen{font-size:11px;font-family:'Syne',sans-serif;padding:6px 12px;border-radius:5px;
   border:1px solid rgba(255,255,255,.07);background:transparent;color:var(--muted);
-  cursor:pointer;transition:all .2s}
+  cursor:pointer;transition:all .2s;white-space:nowrap}
 .btn-seen:hover{border-color:rgba(255,255,255,.15);color:var(--text)}
-.ep-card.done .btn-seen{background:rgba(61,171,127,.1);color:#3dab7f;border-color:rgba(61,171,127,.2)}
+.ep-card.done .btn-seen{background:rgba(61,171,127,.09);color:var(--green);border-color:rgba(61,171,127,.2)}
 
-/* ── INVESTMENT TYPE CHIPS ── */
-.inv-types{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
-.inv-chip{padding:5px 14px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.5px;
-  cursor:pointer;border:1px solid;transition:opacity .2s}
-.inv-chip:hover{opacity:.8}
+/* difficulty colors */
+.diff-init{background:rgba(107,175,122,.15);color:#6BAF7A}
+.diff-inter{background:rgba(74,144,196,.15);color:#4A90C4}
+.diff-avancado{background:rgba(196,122,106,.15);color:#C47A6A}
 
-/* ── BONUS NOTE ── */
-.bonus-note{font-size:12px;color:var(--muted);background:rgba(168,85,247,.06);
-  border:1px solid rgba(168,85,247,.12);border-radius:8px;padding:12px 16px;margin-bottom:1.5rem;line-height:1.6}
-.bonus-note strong{color:rgba(168,85,247,.8)}
+/* ── BONUS ── */
+.bonus-banner{font-size:12px;color:var(--muted);
+  background:rgba(168,85,247,.05);border:1px solid rgba(168,85,247,.12);
+  border-radius:8px;padding:11px 15px;margin-bottom:1.4rem;line-height:1.65}
+.bonus-banner strong{color:rgba(168,85,247,.8)}
 
 /* ── GLOSSARY ── */
-.gloss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px}
-.gloss-card{background:var(--bg2);border:1px solid rgba(255,255,255,.05);border-radius:var(--radius);padding:16px 18px}
-.gloss-term{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;color:var(--gold);margin-bottom:5px}
-.gloss-def{font-size:12px;color:var(--muted);line-height:1.65}
+.gloss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:9px}
+.gloss-card{background:var(--bg2);border:1px solid rgba(255,255,255,.05);
+  border-radius:var(--r);padding:14px 16px;transition:border-color .2s}
+.gloss-card:hover{border-color:rgba(201,168,76,.15)}
+.gloss-term{font-family:'Cormorant Garamond',serif;font-size:15.5px;font-weight:600;
+  color:var(--gold);margin-bottom:5px}
+.gloss-def{font-size:11.5px;color:var(--muted);line-height:1.65}
+
+/* ── ABOUT SECTION ── */
+.about-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.about-card{background:var(--bg2);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);padding:18px 20px}
+.about-q{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--white);margin-bottom:6px}
+.about-a{font-size:12px;color:var(--muted);line-height:1.65}
 
 /* ── FINISH ── */
 .finish{max-width:1100px;margin:0 auto;padding:0 2.5rem 4rem}
-.finish-card{text-align:center;padding:3rem;border:1px solid rgba(201,168,76,.2);border-radius:14px;
-  background:rgba(201,168,76,.04);display:none}
+.finish-card{text-align:center;padding:3rem 2rem;border:1px solid rgba(201,168,76,.18);
+  border-radius:14px;background:rgba(201,168,76,.03);display:none}
 .finish-card.show{display:block}
-.finish-card h2{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--gold);margin-bottom:.75rem}
-.finish-card p{font-size:14px;color:var(--muted);line-height:1.8}
+.finish-card h2{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;
+  color:var(--gold);margin-bottom:.7rem}
+.finish-card p{font-size:13.5px;color:var(--muted);line-height:1.8}
 
-footer{border-top:1px solid rgba(255,255,255,.04);text-align:center;padding:2rem;font-size:11px;color:var(--dim);letter-spacing:.4px}
+/* ── FOOTER ── */
+footer{border-top:1px solid rgba(255,255,255,.04);
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1.5rem;
+  padding:1.75rem 2.5rem;font-size:11px;color:var(--dim);letter-spacing:.4px}
+footer a{color:var(--dim);text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--muted)}
 </style>
 </head>
 <body>
 
+<!-- HEADER -->
 <header>
-  <div class="h-mark">J</div>
-  <span class="h-name">Jornada do Investidor</span>
+  <a class="h-logo" href="#top">
+    <div class="h-mark">J</div>
+    <span class="h-name">Jornada do Investidor</span>
+  </a>
   <nav class="h-nav">
-    <a href="#top">Início</a>
-    <a href="#tab-s1">T1</a>
-    <a href="#tab-s2">T2</a>
-    <a href="#tab-s3">T3</a>
-    <a href="#tab-s4">T4</a>
-    <a href="#tab-s5">T5</a>
-    <a href="#tab-bonus">Bónus</a>
-    <a href="#tab-gloss">Glossário</a>
+    <a href="#sec-s1">T1</a>
+    <a href="#sec-s2">T2</a>
+    <a href="#sec-s3">T3</a>
+    <a href="#sec-s4">T4</a>
+    <a href="#sec-s5">T5</a>
+    <a href="#sec-bonus">Bónus</a>
+    <a href="#sec-gloss">Glossário</a>
+    <a href="#sec-about">Método</a>
   </nav>
-  <div class="h-prog">
+  <div class="h-prog-wrap">
     <div class="h-bar"><div class="h-fill" id="hFill" style="width:0%"></div></div>
     <span class="h-pct" id="hPct">0%</span>
   </div>
@@ -187,61 +228,62 @@ footer{border-top:1px solid rgba(255,255,255,.04);text-align:center;padding:2rem
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <div>
-    <p class="h-eyebrow">Educação Financeira · Portugal · Desde os 17</p>
-    <h1 class="h-title">A tua rota para a<br><em>independência</em><br>financeira</h1>
-    <p class="h-sub">Aprende dinheiro, proteção, investimento e construção de carteira por episódios — com ordem e sem confusão.</p>
-    <div class="h-prow">
-      <div class="h-pbar"><div class="h-pfill" id="hPfill" style="width:0%"></div></div>
-      <span class="h-ppct" id="hPpct">0%</span>
+  <div class="hero-left">
+    <p class="hero-eyebrow">Portugal · Educação Financeira · Desde os 17</p>
+    <h1 class="hero-h">A tua rota para a<br><em>independência</em><br>financeira</h1>
+    <p class="hero-sub">Aprende a mexer com dinheiro, a investir com consciência e a construir bases sólidas para o futuro — por episódios e ao teu ritmo.</p>
+    <div class="hero-prow">
+      <div class="hero-pbar"><div class="hero-pfill" id="hPfill" style="width:0%"></div></div>
+      <span class="hero-ppct" id="hPpct">0%</span>
     </div>
-    <p class="h-hint" id="hHint">Começa pelo Ep.01 da Temporada 1</p>
+    <p class="hero-hint" id="hHint">Começa pelo Ep.01 da Temporada 1</p>
   </div>
-  <div class="hero-coin">
+  <div class="hero-right coin-wrap">
     <div class="coin-halo"></div>
     <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-      <defs><clipPath id="cc"><circle cx="100" cy="100" r="86"/></clipPath></defs>
-      <circle cx="100" cy="100" r="98" fill="none" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
-      <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(201,168,76,0.14)" stroke-width="1"/>
-      <circle cx="100" cy="100" r="87" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
-      <circle cx="100" cy="100" r="86" fill="#08080F"/>
+      <defs><clipPath id="cc"><circle cx="100" cy="100" r="85"/></clipPath></defs>
+      <circle cx="100" cy="100" r="97" fill="none" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
+      <circle cx="100" cy="100" r="91" fill="none" stroke="rgba(201,168,76,0.14)" stroke-width="1"/>
+      <circle cx="100" cy="100" r="86.5" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="85" fill="#07070E"/>
       <g clip-path="url(#cc)">
         <path id="lq1" d="" fill="#B8933C" opacity="0.95"/>
         <path id="lq2" d="" fill="#E8C96A" opacity="0.42"/>
         <path id="lq3" d="" fill="#fff" opacity="0.06"/>
       </g>
-      <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(201,168,76,0.18)" stroke-width=".5"/>
-      <text id="cEuro" x="100" y="94" text-anchor="middle" dominant-baseline="middle"
+      <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(201,168,76,0.16)" stroke-width=".5"/>
+      <text id="cEuro" x="100" y="93" text-anchor="middle" dominant-baseline="middle"
         font-family="Georgia,serif" font-size="44" fill="#C9A84C" font-weight="bold">€</text>
-      <text id="cPct" x="100" y="122" text-anchor="middle"
+      <text id="cPct" x="100" y="121" text-anchor="middle"
         font-family="'Courier New',monospace" font-size="13" fill="#C9A84C77" font-weight="bold">0%</text>
     </svg>
   </div>
 </section>
 
 <!-- WHAT YOU LEARN -->
-<div class="learn">
+<div class="learn-wrap">
   <div class="learn-inner">
-    <div class="learn-title">O que vais aprender</div>
+    <div class="section-label">O que vais aprender</div>
     <div class="learn-grid">
-      <div class="learn-item"><div class="li-icon">🧠</div><div class="li-title">Mentalidade</div><div class="li-sub">Pensar o dinheiro, criar objetivos e construir hábitos financeiros.</div></div>
-      <div class="learn-item"><div class="li-icon">🛡️</div><div class="li-title">Proteção</div><div class="li-sub">Reserva de emergência, onde guardar e como manter.</div></div>
-      <div class="learn-item"><div class="li-icon">📈</div><div class="li-title">ETFs</div><div class="li-sub">O que são, como escolher, como comprar e estratégia DCA.</div></div>
-      <div class="learn-item"><div class="li-icon">🏦</div><div class="li-title">Obrigações</div><div class="li-sub">Como funcionam, retorno previsível e papel defensivo na carteira.</div></div>
-      <div class="learn-item"><div class="li-icon">💰</div><div class="li-title">Dividendos</div><div class="li-sub">ETFs distributivos e como gerar rendimento passivo real.</div></div>
-      <div class="learn-item"><div class="li-icon">🗂️</div><div class="li-title">Carteira</div><div class="li-sub">Como diversificar, rebalancear e investir com visão de longo prazo.</div></div>
+      <div class="lcard"><div class="lcard-icon">🧠</div><div class="lcard-title">Mentalidade</div><div class="lcard-sub">Pensar o dinheiro, criar objetivos e construir hábitos financeiros sólidos.</div></div>
+      <div class="lcard"><div class="lcard-icon">🛡️</div><div class="lcard-title">Proteção</div><div class="lcard-sub">Reserva de emergência — onde guardar, quanto ter e como manter.</div></div>
+      <div class="lcard"><div class="lcard-icon">📊</div><div class="lcard-title">ETFs</div><div class="lcard-sub">O que são, como escolher, como comprar e estratégia DCA regular.</div></div>
+      <div class="lcard"><div class="lcard-icon">🏦</div><div class="lcard-title">Obrigações</div><div class="lcard-sub">Como funcionam, retorno previsível e papel defensivo na carteira.</div></div>
+      <div class="lcard"><div class="lcard-icon">💰</div><div class="lcard-title">Dividendos</div><div class="lcard-sub">ETFs distributivos e como construir rendimento passivo real.</div></div>
+      <div class="lcard"><div class="lcard-icon">🗂️</div><div class="lcard-title">Carteira</div><div class="lcard-sub">Como diversificar, rebalancear e investir com visão de longo prazo.</div></div>
     </div>
   </div>
 </div>
 
 <!-- METHOD -->
-<div class="method">
+<div class="method-wrap">
+  <div class="section-label" style="margin-bottom:.75rem">Como funciona</div>
   <div class="method-row">
-    <div class="mstep"><div class="mnum">01</div><div class="mtitle">Aprender</div><div class="msub">Percebes o dinheiro, objetivos e mentalidade.</div></div>
-    <div class="mstep"><div class="mnum">02</div><div class="mtitle">Proteger</div><div class="msub">Constróis a reserva antes de arriscar.</div></div>
-    <div class="mstep"><div class="mnum">03</div><div class="mtitle">Investir</div><div class="msub">ETFs, DCA e portfólio diversificado.</div></div>
-    <div class="mstep"><div class="mnum">04</div><div class="mtitle">Aprofundar</div><div class="msub">Obrigações, dividendos e tipos de ativos.</div></div>
-    <div class="mstep"><div class="mnum">05</div><div class="mtitle">Renda Passiva</div><div class="msub">Só no fim procuras rendimento passivo.</div></div>
+    <div class="mstep" data-n="01"><div class="mstep-title">Aprender</div><div class="mstep-sub">Percebes o dinheiro, objetivos e mentalidade financeira.</div></div>
+    <div class="mstep" data-n="02"><div class="mstep-title">Proteger</div><div class="mstep-sub">Constróis a reserva de emergência antes de arriscar.</div></div>
+    <div class="mstep" data-n="03"><div class="mstep-title">Investir</div><div class="mstep-sub">ETFs, DCA e portfólio diversificado.</div></div>
+    <div class="mstep" data-n="04"><div class="mstep-title">Aprofundar</div><div class="mstep-sub">Tipos de ativos: ETFs, obrigações e dividendos com detalhe.</div></div>
+    <div class="mstep" data-n="05"><div class="mstep-title">Renda Passiva</div><div class="mstep-sub">Só no fim exploras rendimento passivo sem ilusões.</div></div>
   </div>
 </div>
 
@@ -249,196 +291,251 @@ footer{border-top:1px solid rgba(255,255,255,.04);text-align:center;padding:2rem
 <div class="tabs-wrap">
   <div class="tabs" id="tabsBar">
     <button class="tab active" data-sec="all">Tudo</button>
-    <button class="tab" data-sec="s1" id="tab-s1">T1 — Bases</button>
-    <button class="tab" data-sec="s2" id="tab-s2">T2 — Proteção</button>
-    <button class="tab" data-sec="s3" id="tab-s3">T3 — Investimentos</button>
-    <button class="tab" data-sec="s4" id="tab-s4">T4 — Renda Passiva</button>
-    <button class="tab" data-sec="s5" id="tab-s5">T5 — Tipos de Ativo</button>
-    <button class="tab" data-sec="bonus" id="tab-bonus">Bónus</button>
-    <button class="tab" data-sec="gloss" id="tab-gloss">Glossário</button>
+    <button class="tab" data-sec="s1">T1 — Bases</button>
+    <button class="tab" data-sec="s2">T2 — Proteção</button>
+    <button class="tab" data-sec="s3">T3 — Investimentos</button>
+    <button class="tab" data-sec="s4">T4 — Renda Passiva</button>
+    <button class="tab" data-sec="s5">T5 — Tipos de Ativo</button>
+    <button class="tab" data-sec="bonus">Bónus</button>
+    <button class="tab" data-sec="gloss">Glossário</button>
+    <button class="tab" data-sec="about">Método</button>
   </div>
 </div>
 
+<!-- MAIN -->
 <main>
   <div id="seasonsWrap"></div>
 
   <!-- BONUS -->
   <section class="sec" id="sec-bonus">
     <div class="s-hdr">
-      <span class="s-badge" style="background:rgba(168,85,247,.15);color:#c084fc;border:1px solid rgba(168,85,247,.25)">Bónus</span>
-      <span class="s-title">Gabriel Ferreira</span>
+      <span class="s-badge" style="background:rgba(168,85,247,.14);color:#c084fc;border:1px solid rgba(168,85,247,.22)">Bónus</span>
+      <span class="s-title">Expansão & Motivação</span>
     </div>
-    <div class="bonus-note"><strong>Forbes 30 Under 30 Portugal · 185k+ subscritores.</strong> Os bónus reforçam mentalidade, objetivos e visão prática do percurso financeiro com um estilo diferente e acessível.</div>
+    <p class="s-note">Os bónus aprofundam mentalidade, objetivos e visão prática com estilos diferentes de comunicação.</p>
+    <div class="bonus-banner"><strong>Gabriel Ferreira</strong> — Forbes 30 Under 30 Portugal (Ciência & Educação) · 185k+ subscritores · Abordagem direta e acessível para jovens. <strong>Ariana Nunes</strong> — Fundadora do Renda Maior, canal pioneiro de educação financeira em Portugal.</div>
     <div class="eps-grid" id="bonusGrid"></div>
   </section>
 
   <!-- GLOSSARY -->
   <section class="sec" id="sec-gloss">
     <div class="s-hdr">
-      <span class="s-badge" style="background:rgba(201,168,76,.12);color:var(--gold);border:1px solid rgba(201,168,76,.22)">Referência</span>
+      <span class="s-badge" style="background:rgba(201,168,76,.11);color:var(--gold);border:1px solid rgba(201,168,76,.2)">Referência</span>
       <span class="s-title">Glossário</span>
     </div>
-    <p class="s-note">Termos essenciais que vais encontrar ao longo da jornada. Consulta sempre que precisares.</p>
+    <p class="s-note">Termos essenciais que vais encontrar ao longo da jornada. Consulta sempre que precisares de clareza num conceito.</p>
     <div class="gloss-grid" id="glossGrid"></div>
+  </section>
+
+  <!-- ABOUT / METHOD -->
+  <section class="sec" id="sec-about">
+    <div class="s-hdr">
+      <span class="s-badge" style="background:rgba(139,114,200,.14);color:#a89de0;border:1px solid rgba(139,114,200,.22)">Método</span>
+      <span class="s-title">Sobre o Método</span>
+    </div>
+    <p class="s-note">Porque é que o site funciona por temporadas e porque é que esta sequência faz sentido.</p>
+    <div class="about-grid" id="aboutGrid"></div>
   </section>
 </main>
 
 <div class="finish">
   <div class="finish-card" id="finCard">
     <h2>Jornada Concluída</h2>
-    <p>Exploraste todos os episódios. A tua moeda está cheia.<br>O próximo passo é aplicar o que aprendeste e construir o teu futuro financeiro.</p>
+    <p>Exploraste todos os episódios e a tua moeda está cheia.<br>O próximo passo é aplicar o que aprendeste e construir o teu futuro financeiro com consciência.</p>
   </div>
 </div>
 
-<footer>Jornada do Investidor · Conteúdo 100% português · Aprende ao teu ritmo · Desde os 17</footer>
+<footer>
+  <span>Jornada do Investidor</span>
+  <span>·</span>
+  <span>Conteúdo 100% português</span>
+  <span>·</span>
+  <span>Aprende ao teu ritmo</span>
+  <span>·</span>
+  <a href="#top">Voltar ao topo ↑</a>
+</footer>
 
 <script>
-// ═══════════════════════════════════════════════════════════════
-// DATA
-// ═══════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════════════
+// DATA — 5 temporadas + bónus + glossário + método
+// ══════════════════════════════════════════════════════════════════════
 const SEASONS = [
   {
     id:'s1', label:'Temporada 1', title:'Mentalidade & Bases', color:'#C9A84C',
     note:'Começa aqui se és novo em finanças pessoais. Constrói as bases antes de qualquer investimento.',
+    goal:'Perceber dinheiro, hábitos, conceitos base e a ligação entre objetivos e estratégia financeira.',
     eps:[
-      {id:'s1e1',num:'EP.01',channel:'Casa de Investimentos',tags:['Bases'],
-       title:'A Maior Aula de Literacia Financeira',
-       desc:'O vídeo mais completo para começar do zero. Cobre objetivos, dívida boa vs má, juro composto, ações, obrigações e fundos. 1h33 que vale cada minuto.',
-       url:'https://www.youtube.com/watch?v=2QIuPOIeCBg'},
-      {id:'s1e2',num:'EP.02',channel:'Casa de Investimentos',tags:['Estratégia'],
-       title:'Cria a tua Estratégia Financeira e Atinge os teus Objetivos',
-       desc:'Como definir uma estratégia financeira pessoal e criar um plano concreto para atingir objetivos. O segundo passo depois de perceberes os fundamentos.',
-       url:'https://www.youtube.com/watch?v=jWiGOKuzJWQ'},
-      {id:'s1e3',num:'EP.03',channel:'Renda Maior · Ariana Nunes',tags:['Bases','Portugal'],
-       title:'O Que Mudou, O Que Não Mudou e Conceitos-Chave',
-       desc:'Atualização sobre o panorama financeiro português — o que continua válido, o que mudou e os conceitos que todo o investidor deve dominar.',
-       url:'https://www.youtube.com/watch?v=og8e9FjYzQk'},
-      {id:'s1e4',num:'EP.04',channel:'Renda Maior · Ariana Nunes',tags:['Dúvidas'],
-       title:'Dúvidas ao Começar a Investir?',
-       desc:'As dúvidas mais frequentes de quem está a começar, respondidas de forma clara. Ideal para consolidar o que aprendeste nesta temporada.',
-       url:'https://www.youtube.com/watch?v=eVdjUtJYzXI'},
+      { id:'s1e1', num:'EP.01', title:'A Maior Aula de Literacia Financeira',
+        channel:'Casa de Investimentos', category:'Bases', difficulty:'Iniciante',
+        desc:'O vídeo mais completo para começar do zero. Cobre porquê poupar, objetivos, dívida boa vs má, juro composto, ações, obrigações e fundos. 1h33 que vale cada minuto.',
+        outcome:'Compreender os conceitos fundamentais de dinheiro, poupança, dívida e investimento.',
+        url:'https://www.youtube.com/watch?v=2QIuPOIeCBg' },
+      { id:'s1e2', num:'EP.02', title:'Como Definir Objetivos e Traçar Metas Financeiras',
+        channel:'Renda Maior · Ariana Nunes', category:'Objetivos', difficulty:'Iniciante',
+        desc:'Como transformar intenções financeiras vagas em objetivos concretos, mensuráveis e alcançáveis — o passo que separa quem poupa de quem não consegue.',
+        outcome:'Definir metas financeiras pessoais e criar um plano de ação realista.',
+        url:'https://www.youtube.com/watch?v=HAYqVZ8haxc' },
+      { id:'s1e21', num:'EP.02.1', title:'Para Poupar, é Preciso Ter Objetivos Bem Definidos',
+        channel:'Gabriel Ferreira', category:'Objetivos', difficulty:'Iniciante',
+        desc:'Complemento direto ao EP.02. O Gabriel Ferreira explica de forma simples e prática porque os objetivos claros são a base de qualquer plano de poupança bem sucedido.',
+        outcome:'Ligar poupança a objetivos reais e perceber a psicologia por detrás da disciplina financeira.',
+        url:'https://www.youtube.com/watch?v=4a_RJ21XFvM' },
+      { id:'s1e3', num:'EP.03', title:'O Que Mudou, O Que Não Mudou e Conceitos-Chave',
+        channel:'Renda Maior · Ariana Nunes', category:'Contexto', difficulty:'Iniciante',
+        desc:'Atualização sobre o panorama financeiro português — o que continua válido, o que mudou em 2024/2025 e os conceitos essenciais que todo o investidor português deve dominar.',
+        outcome:'Perceber o contexto financeiro atual em Portugal e atualizar os conceitos base.',
+        url:'https://www.youtube.com/watch?v=og8e9FjYzQk' },
+      { id:'s1e4', num:'EP.04', title:'Dúvidas ao Começar a Investir?',
+        channel:'Renda Maior · Ariana Nunes', category:'Dúvidas', difficulty:'Iniciante',
+        desc:'As dúvidas mais frequentes de quem está a começar, respondidas de forma clara e direta. Ideal para consolidar o que aprendeste nesta temporada.',
+        outcome:'Clarificar as dúvidas mais comuns e estar pronto para passar à proteção financeira.',
+        url:'https://www.youtube.com/watch?v=eVdjUtJYzXI' },
     ]
   },
   {
     id:'s2', label:'Temporada 2', title:'Reserva & Proteção', color:'#4A90C4',
     note:'Antes de investir qualquer euro, precisas de uma almofada financeira. Aprende onde e como guardar a tua reserva de emergência em Portugal.',
+    goal:'Criar segurança financeira antes de qualquer investimento — a reserva de emergência é obrigatória.',
     eps:[
-      {id:'s2e1',num:'EP.01',channel:'Renda Maior · Ariana Nunes',tags:['Reserva'],
-       title:'Onde Guardar a Reserva de Emergência a Render?',
-       desc:'As melhores opções disponíveis em Portugal para colocar a tua reserva de emergência a render com segurança e liquidez garantida.',
-       url:'https://www.youtube.com/watch?v=SEwJfZfS9MI'},
-      {id:'s2e2',num:'EP.02',channel:'Renda Maior · Ariana Nunes',tags:['Certificados'],
-       title:'Quanto Ganhei com os Certificados de Aforro?',
-       desc:'Caso real e transparente de quanto renderam os Certificados de Aforro como reserva de emergência — números reais, sem filtros.',
-       url:'https://www.youtube.com/watch?v=SGz4sF43KQA'},
-      {id:'s2e3',num:'EP.03',channel:'Renda Maior · Ariana Nunes',tags:['Certificados'],
-       title:'Certificados de Aforro são uma Boa Opção?',
-       desc:'Análise atualizada dos Certificados de Aforro — valem a pena? Comparação com outras alternativas para a reserva de emergência em Portugal.',
-       url:'https://www.youtube.com/watch?v=GU7MfHJzJr0'},
-      {id:'s2e4',num:'EP.04',channel:'Renda Maior · Ariana Nunes',tags:['Comparação'],
-       title:'Melhor Lugar para a Reserva de Emergência',
-       desc:'Comparação completa das melhores opções em Portugal para guardar a reserva de emergência com segurança, liquidez e algum rendimento.',
-       url:'https://www.youtube.com/watch?v=m9tKdU1Vh-g'},
+      { id:'s2e1', num:'EP.01', title:'Onde Guardar a Reserva de Emergência a Render?',
+        channel:'Renda Maior · Ariana Nunes', category:'Reserva', difficulty:'Iniciante',
+        desc:'As melhores opções disponíveis em Portugal para colocar a tua reserva de emergência a render com segurança total e liquidez garantida.',
+        outcome:'Escolher o melhor produto para guardar a reserva de emergência em Portugal.',
+        url:'https://www.youtube.com/watch?v=SEwJfZfS9MI' },
+      { id:'s2e2', num:'EP.02', title:'Quanto Ganhei com os Certificados de Aforro?',
+        channel:'Renda Maior · Ariana Nunes', category:'Certificados', difficulty:'Iniciante',
+        desc:'Caso real e transparente — quanto renderam os Certificados de Aforro como reserva de emergência. Números reais, sem filtros, com contexto português.',
+        outcome:'Perceber o rendimento real dos Certificados de Aforro e avaliar se fazem sentido para ti.',
+        url:'https://www.youtube.com/watch?v=SGz4sF43KQA' },
+      { id:'s2e3', num:'EP.03', title:'Certificados de Aforro são uma Boa Opção?',
+        channel:'Renda Maior · Ariana Nunes', category:'Certificados', difficulty:'Iniciante',
+        desc:'Análise atualizada dos Certificados de Aforro — valem a pena em 2024/2025? Comparação honesta com outras alternativas para a reserva de emergência.',
+        outcome:'Decidir se os Certificados de Aforro fazem sentido para a tua situação financeira atual.',
+        url:'https://www.youtube.com/watch?v=GU7MfHJzJr0' },
+      { id:'s2e4', num:'EP.04', title:'Melhor Lugar para a Reserva de Emergência',
+        channel:'Renda Maior · Ariana Nunes', category:'Comparação', difficulty:'Iniciante',
+        desc:'Comparação completa das melhores opções em Portugal para guardar a reserva de emergência com segurança, liquidez e algum rendimento real.',
+        outcome:'Tomar uma decisão informada sobre onde colocar a tua reserva de emergência.',
+        url:'https://www.youtube.com/watch?v=m9tKdU1Vh-g' },
     ]
   },
   {
     id:'s3', label:'Temporada 3', title:'Primeiros Investimentos', color:'#6BAF7A',
     note:'Com as bases sólidas e a reserva garantida, é hora dos primeiros investimentos. ETFs, DCA e como construir um portfólio diversificado.',
+    goal:'Entrar no investimento com produtos simples, disciplina de longo prazo e método DCA.',
     eps:[
-      {id:'s3e1',num:'EP.01',channel:'Renda Maior · Ariana Nunes',tags:['ETF','Iniciante'],
-       title:'O Que São e Como Investir em ETF',
-       desc:'Introdução completa aos ETFs — o que são, como funcionam, vantagens, custos e como comprar o teu primeiro ETF em Portugal.',
-       url:'https://www.youtube.com/watch?v=PdDnwDtt3Ms'},
-      {id:'s3e2',num:'EP.02',channel:'Renda Maior · Ariana Nunes',tags:['ETF','Prático'],
-       title:'Vou Investir 5€/Semana Nestes 5 ETFs',
-       desc:'Como começar a investir com valores pequenos usando ETFs. Estratégia real com 5€ por semana — acessível e prática para quem está a começar.',
-       url:'https://www.youtube.com/watch?v=3UQnjkhP77Y'},
-      {id:'s3e3',num:'EP.03',channel:'Renda Maior · Ariana Nunes',tags:['DCA','Estratégia'],
-       title:'Como o DCA Protege os Teus Resultados!',
-       desc:'O que é o Dollar-Cost Averaging, como funciona e porque é a estratégia ideal para novos investidores — protege da volatilidade do mercado.',
-       url:'https://www.youtube.com/watch?v=eNDxTeumvy4'},
-      {id:'s3e4',num:'EP.04',channel:'Renda Maior · Ariana Nunes',tags:['Portfólio'],
-       title:'Como Criar um Portfólio Diversificado?',
-       desc:'Estratégia real de construção de um portfólio diversificado — composição, ETFs escolhidos, critérios de seleção e raciocínio por detrás.',
-       url:'https://www.youtube.com/watch?v=qowG0lzlNsE'},
+      { id:'s3e1', num:'EP.01', title:'O Que São e Como Investir em ETF',
+        channel:'Renda Maior · Ariana Nunes', category:'ETF', difficulty:'Iniciante',
+        desc:'Introdução completa aos ETFs — o que são, como funcionam, vantagens, custos e como comprar o teu primeiro ETF em Portugal. A base de qualquer carteira moderna.',
+        outcome:'Perceber o que é um ETF e como comprar o teu primeiro em Portugal.',
+        url:'https://www.youtube.com/watch?v=PdDnwDtt3Ms' },
+      { id:'s3e2', num:'EP.02', title:'Vou Investir 5€/Semana Nestes 5 ETFs',
+        channel:'Renda Maior · Ariana Nunes', category:'ETF', difficulty:'Iniciante',
+        desc:'Como começar a investir com valores muito pequenos usando ETFs. Estratégia real com 5€ por semana — prova de que é possível começar com qualquer quantia.',
+        outcome:'Perceber que é possível investir com pouco e estruturar uma estratégia simples.',
+        url:'https://www.youtube.com/watch?v=3UQnjkhP77Y' },
+      { id:'s3e3', num:'EP.03', title:'Como o DCA Protege os Teus Resultados!',
+        channel:'Renda Maior · Ariana Nunes', category:'DCA', difficulty:'Iniciante',
+        desc:'O que é o Dollar-Cost Averaging, como funciona na prática e porque é a estratégia ideal para novos investidores — protege da volatilidade e do timing errado.',
+        outcome:'Aplicar a estratégia DCA de forma consistente e compreender o seu efeito no longo prazo.',
+        url:'https://www.youtube.com/watch?v=eNDxTeumvy4' },
+      { id:'s3e4', num:'EP.04', title:'Como Criar um Portfólio Diversificado?',
+        channel:'Renda Maior · Ariana Nunes', category:'Portfólio', difficulty:'Intermédio',
+        desc:'Estratégia real de construção de um portfólio diversificado — composição, ETFs escolhidos, critérios de seleção e raciocínio completo por detrás de cada decisão.',
+        outcome:'Construir uma carteira diversificada e perceber os critérios de escolha de cada ativo.',
+        url:'https://www.youtube.com/watch?v=qowG0lzlNsE' },
     ]
   },
   {
     id:'s4', label:'Temporada 4', title:'Renda Passiva', color:'#C47A6A',
     note:'A fase dos dividendos. Como construir fontes de rendimento passivo com ETFs distributivos — sem romantizar o tema.',
+    goal:'Perceber rendimento recorrente e os seus limites reais — dividendos não são dinheiro grátis.',
     eps:[
-      {id:'s4e1',num:'EP.01',channel:'Renda Maior · Ariana Nunes',tags:['Dividendos'],
-       title:'Como Começar a Investir em Dividendos? — Parte 2',
-       desc:'Guia prático para investir em ações e fundos de dividendos — como selecionar, que critérios usar e como construir um fluxo de rendimento passivo.',
-       url:'https://www.youtube.com/watch?v=6UI-szmI7wQ'},
-      {id:'s4e2',num:'EP.02',channel:'Renda Maior · Ariana Nunes',tags:['ETF','Dividendos'],
-       title:'5 ETFs para Ganhar 100€ Todos os Meses',
-       desc:'Análise de 5 ETFs de distribuição que geram rendimento mensal. Como calcular quanto precisas investir para chegar a 100€/mês em dividendos.',
-       url:'https://www.youtube.com/watch?v=Ch88dZTYPnM'},
-      {id:'s4e3',num:'EP.03',channel:'Renda Maior · Ariana Nunes',tags:['Carteira','Renda'],
-       title:'A Melhor Carteira para Viver de Renda!',
-       desc:'Como estruturar uma carteira orientada para rendimento passivo sustentável — composição, ativos e estratégia de longo prazo.',
-       url:'https://www.youtube.com/watch?v=0521-rpWM_s'},
-      {id:'s4e4',num:'EP.04',channel:'Renda Maior · Ariana Nunes',tags:['Live','Renda'],
-       title:'Rendimento Passivo: Aprende a Criar do Zero — Live #091',
-       desc:'Live completa sobre como construir rendimento passivo desde o início — passo a passo, dúvidas em tempo real e estratégia para quem está a começar.',
-       url:'https://www.youtube.com/watch?v=T3A72Bi3veg'},
+      { id:'s4e1', num:'EP.01', title:'Como Começar a Investir em Dividendos? — Parte 2',
+        channel:'Renda Maior · Ariana Nunes', category:'Dividendos', difficulty:'Intermédio',
+        desc:'Guia prático para investir em ações e fundos de dividendos — como selecionar, que critérios usar e como construir um fluxo de rendimento passivo sustentável.',
+        outcome:'Perceber como os dividendos funcionam e como selecionar ativos que os pagam.',
+        url:'https://www.youtube.com/watch?v=6UI-szmI7wQ' },
+      { id:'s4e2', num:'EP.02', title:'5 ETFs para Ganhar 100€ Todos os Meses',
+        channel:'Renda Maior · Ariana Nunes', category:'ETF', difficulty:'Intermédio',
+        desc:'Análise de 5 ETFs de distribuição com rendimento mensal. Como calcular quanto precisas investir para chegar a 100€/mês — números reais e sem ilusões.',
+        outcome:'Calcular quanto capital precisas para atingir um objetivo de rendimento passivo.',
+        url:'https://www.youtube.com/watch?v=Ch88dZTYPnM' },
+      { id:'s4e3', num:'EP.03', title:'A Melhor Carteira para Viver de Renda!',
+        channel:'Renda Maior · Ariana Nunes', category:'Carteira', difficulty:'Avançado',
+        desc:'Como estruturar uma carteira orientada para rendimento passivo sustentável — composição, ativos escolhidos e estratégia de longo prazo para quem quer viver de renda.',
+        outcome:'Estruturar uma carteira de renda passiva realista com objetivos claros.',
+        url:'https://www.youtube.com/watch?v=0521-rpWM_s' },
+      { id:'s4e4', num:'EP.04', title:'Rendimento Passivo: Aprende a Criar do Zero — Live #091',
+        channel:'Renda Maior · Ariana Nunes', category:'Renda Passiva', difficulty:'Intermédio',
+        desc:'Live completa sobre como construir rendimento passivo desde o início — passo a passo, dúvidas respondidas em tempo real e estratégia clara para quem está no zero.',
+        outcome:'Ter um plano concreto para construir rendimento passivo a partir do zero.',
+        url:'https://www.youtube.com/watch?v=T3A72Bi3veg' },
     ]
   },
   {
     id:'s5', label:'Temporada 5', title:'Tipos de Investimento', color:'#8B72C8',
     note:'Aqui aprendes os principais tipos de investimento com detalhe: ETFs, obrigações, dividendos e estratégias gerais para iniciantes.',
+    goal:'Mostrar claramente que tipos de investimento o aluno aprende e o que cada um serve.',
     subSections:[
       {
         label:'ETF',
         eps:[
-          {id:'s5e1',num:'EP.01',channel:'Renda Maior · Ariana Nunes',tags:['ETF','Live'],
-           title:'Quais São os Melhores ETFs para Iniciantes — Live #096',
-           desc:'Live dedicada a ETFs para iniciantes — tipos, como comparar, erros mais comuns e quais escolher para começar em Portugal.',
-           url:'https://www.youtube.com/watch?v=uQedBydYWhs'},
-          {id:'s5e2',num:'EP.02',channel:'XTB Portugal',tags:['ETF','Guia'],
-           title:'XTB Talks: ETFs — Como Começar',
-           desc:'Como começar a investir em ETFs pela plataforma XTB — abertura de conta, escolha do ETF, colocação da primeira ordem e dicas práticas.',
-           url:'https://www.youtube.com/watch?v=xLBbX2USDyQ'},
+          { id:'s5e1', num:'EP.01', title:'Quais São os Melhores ETFs para Iniciantes — Live #096',
+            channel:'Renda Maior · Ariana Nunes', category:'ETF', difficulty:'Iniciante',
+            desc:'Live dedicada a ETFs para iniciantes — tipos principais, como comparar, erros mais comuns e quais escolher para começar a investir em Portugal.',
+            outcome:'Identificar e comparar os melhores ETFs para uma carteira inicial em Portugal.',
+            url:'https://www.youtube.com/watch?v=uQedBydYWhs' },
+          { id:'s5e2', num:'EP.02', title:'XTB Talks: ETFs — Como Começar',
+            channel:'XTB Portugal', category:'ETF', difficulty:'Iniciante',
+            desc:'Como começar a investir em ETFs usando a plataforma XTB — abertura de conta, escolha do ETF, colocação da primeira ordem e dicas práticas para iniciantes.',
+            outcome:'Saber abrir conta numa corretora e fazer a primeira compra de ETF.',
+            url:'https://www.youtube.com/watch?v=xLBbX2USDyQ' },
         ]
       },
       {
         label:'Obrigações',
         eps:[
-          {id:'s5e3',num:'EP.03',channel:'Renda Maior · Ariana Nunes',tags:['Obrigações'],
-           title:'Investir em Obrigações',
-           desc:'Como funcionam as obrigações, juro e vencimento, retorno previsível e o papel defensivo deste ativo numa carteira diversificada.',
-           url:'https://www.youtube.com/watch?v=-tthBCET0kQ'},
-          {id:'s5e4',num:'EP.04',channel:'Renda Maior · Ariana Nunes',tags:['Obrigações','ETF'],
-           title:'5€/Semana Nestes 5 ETFs — Lógica de Diversificação',
-           desc:'Este episódio da T3 volta a ser útil aqui porque explica a lógica de incluir obrigações e diferentes ativos numa carteira equilibrada.',
-           url:'https://www.youtube.com/watch?v=3UQnjkhP77Y'},
+          { id:'s5e3', num:'EP.03', title:'Investir em Obrigações',
+            channel:'Renda Maior · Ariana Nunes', category:'Obrigações', difficulty:'Intermédio',
+            desc:'Como funcionam as obrigações — juro, vencimento, retorno previsível e o papel defensivo deste ativo numa carteira equilibrada. Diferente de ações e ETFs.',
+            outcome:'Compreender obrigações e perceber quando e porquê incluí-las numa carteira.',
+            url:'https://www.youtube.com/watch?v=-tthBCET0kQ' },
+          { id:'s5e4', num:'EP.04', title:'5€/Semana em 5 ETFs — Lógica de Diversificação',
+            channel:'Renda Maior · Ariana Nunes', category:'Obrigações', difficulty:'Iniciante',
+            desc:'Este episódio da T3 volta a ser útil aqui porque mostra em detalhe como misturar diferentes classes de ativos (incluindo obrigações) numa carteira pequena e equilibrada.',
+            outcome:'Perceber como diversificar entre classes de ativos mesmo com investimentos pequenos.',
+            url:'https://www.youtube.com/watch?v=3UQnjkhP77Y' },
         ]
       },
       {
         label:'Dividendos',
         eps:[
-          {id:'s5e5',num:'EP.05',channel:'Renda Maior · Ariana Nunes',tags:['Dividendos','ETF'],
-           title:'2 ETFs Que Pagam Dividendos — Renda Passiva com ETF',
-           desc:'Dois ETFs distributivos com histórico sólido de pagamento de dividendos — como funcionam, o que pagam e como integrar numa estratégia de renda.',
-           url:'https://www.youtube.com/watch?v=WJlGrFA0IkM'},
-          {id:'s5e6',num:'EP.06',channel:'Renda Maior · Ariana Nunes',tags:['Dividendos','Dólar'],
-           title:'Receba Dividendos em Dólar! — 3 ETFs de Renda Passiva',
-           desc:'Três ETFs que geram rendimento passivo em dólar — como funcionam, riscos cambiais e como incluir exposição internacional na tua carteira.',
-           url:'https://www.youtube.com/watch?v=MdGusRU1QlQ'},
+          { id:'s5e5', num:'EP.05', title:'2 ETFs Que Pagam Dividendos — Renda Passiva com ETF',
+            channel:'Renda Maior · Ariana Nunes', category:'Dividendos', difficulty:'Intermédio',
+            desc:'Dois ETFs distributivos com histórico sólido — como funcionam, o que pagam regularmente e como integrar numa estratégia de renda passiva com ETFs.',
+            outcome:'Conhecer ETFs distributivos concretos e perceber como geram rendimento passivo.',
+            url:'https://www.youtube.com/watch?v=WJlGrFA0IkM' },
+          { id:'s5e6', num:'EP.06', title:'Receba Dividendos em Dólar! — 3 ETFs de Renda Passiva',
+            channel:'Renda Maior · Ariana Nunes', category:'Dividendos', difficulty:'Intermédio',
+            desc:'Três ETFs que geram rendimento passivo em dólar — como funcionam, riscos cambiais e como incluir exposição internacional à carteira de dividendos.',
+            outcome:'Perceber a diversificação cambial em dividendos e avaliar o risco/benefício de ETFs em dólar.',
+            url:'https://www.youtube.com/watch?v=MdGusRU1QlQ' },
         ]
       },
       {
         label:'Iniciante Geral',
         eps:[
-          {id:'s5e7',num:'EP.07',channel:'Renda Maior · Ariana Nunes',tags:['Iniciante','2026'],
-           title:'Como Começar a Investir para Iniciantes em 2026',
-           desc:'Guia atualizado para 2026 — como organizar finanças antes de investir, escolher corretora, comprar o primeiro ETF e evitar erros comuns.',
-           url:'https://www.youtube.com/watch?v=Qcfv--SGaFE'},
-          {id:'s5e8',num:'EP.08',channel:'Renda Maior · Ariana Nunes',tags:['ETF','Guia Completo'],
-           title:'Como Começar a Investir em ETFs — Guia Completo 2026',
-           desc:'Guia completo e atualizado para 2026 — da primeira pesquisa à primeira compra de ETF. Tudo o que precisas saber antes de clicar em "comprar".',
-           url:'https://www.youtube.com/watch?v=Hsv3--5cdjU'},
+          { id:'s5e7', num:'EP.07', title:'Como Começar a Investir para Iniciantes em 2026',
+            channel:'Renda Maior · Ariana Nunes', category:'Iniciante', difficulty:'Iniciante',
+            desc:'Guia atualizado para 2026 — como organizar finanças antes de investir, escolher corretora, comprar o primeiro ETF e os erros mais comuns a evitar.',
+            outcome:'Ter um guia passo-a-passo atualizado para começar a investir em 2026.',
+            url:'https://www.youtube.com/watch?v=Qcfv--SGaFE' },
+          { id:'s5e8', num:'EP.08', title:'Como Começar a Investir em ETFs — Guia Completo 2026',
+            channel:'Renda Maior · Ariana Nunes', category:'ETF', difficulty:'Iniciante',
+            desc:'Guia completo e atualizado — da primeira pesquisa à primeira compra de ETF. Tudo o que precisas saber antes de clicar em comprar pela primeira vez.',
+            outcome:'Dominar o processo completo de compra do primeiro ETF com segurança e critério.',
+            url:'https://www.youtube.com/watch?v=Hsv3--5cdjU' },
         ]
       },
     ]
@@ -446,70 +543,101 @@ const SEASONS = [
 ];
 
 const BONUS = [
-  {id:'b1',num:'Bónus 01',channel:'Gabriel Ferreira',tags:['Objetivos'],
-   title:'Para Poupar, é Preciso Ter Objetivos Bem Definidos',
-   desc:'Encaixa depois da T1. Como definir objetivos financeiros claros que motivam a poupança e criam disciplina no dia-a-dia.',
-   url:'https://www.youtube.com/watch?v=4a_RJ21XFvM'},
-  {id:'b2',num:'Bónus 02',channel:'Gabriel Ferreira',tags:['Finanças Pessoais'],
-   title:'Finanças Pessoais para Quem Nunca Aprendeu na Escola',
-   desc:'Para quem nunca teve educação financeira — explica por que a escola não ensina dinheiro e como compensar esse gap na vida adulta.',
-   url:'https://www.youtube.com/watch?v=U-tCUxoQH0M'},
-  {id:'b3',num:'Bónus 03',channel:'Gabriel Ferreira',tags:['Estratégia','Percurso'],
-   title:'13 Estratégias que Usei para ir do Ordenado Mínimo até à Riqueza',
-   desc:'Um mapa do percurso financeiro real — 13 estratégias concretas para sair do zero e construir riqueza em Portugal. Encaixa entre a T2 e T3.',
-   url:'https://www.youtube.com/watch?v=PNZJ3DvlmDk'},
-  {id:'b4',num:'Bónus 04',channel:'Gabriel Ferreira',tags:['Rendimento','Plano'],
-   title:'O Meu Plano para Ganhar Mais Dinheiro',
-   desc:'Como estruturar um plano pessoal para aumentar o rendimento — fontes de receita extra, reinvestimento e mentalidade para crescer financeiramente.',
-   url:'https://www.youtube.com/watch?v=9YZoIw3s07g'},
+  { id:'b1', num:'Bónus 01', title:'Finanças Pessoais para Quem Nunca Aprendeu na Escola',
+    channel:'Gabriel Ferreira', category:'Mentalidade', difficulty:'Iniciante',
+    desc:'Para quem nunca teve educação financeira — explica por que a escola não ensina dinheiro e como compensar esse gap. Reforça a base da T1.',
+    outcome:'Perceber que não é tarde para aprender finanças e que começas em igualdade com qualquer pessoa.',
+    url:'https://www.youtube.com/watch?v=U-tCUxoQH0M' },
+  { id:'b2', num:'Bónus 02', title:'13 Estratégias para ir do Ordenado Mínimo até à Riqueza',
+    channel:'Gabriel Ferreira', category:'Estratégia', difficulty:'Iniciante',
+    desc:'Um mapa do percurso financeiro real — 13 estratégias concretas para sair do zero e construir riqueza em Portugal. Encaixa entre a T2 e T3.',
+    outcome:'Ter uma visão clara do percurso financeiro completo e das alavancas para crescer.',
+    url:'https://www.youtube.com/watch?v=PNZJ3DvlmDk' },
+  { id:'b3', num:'Bónus 03', title:'O Meu Plano para Ganhar Mais Dinheiro',
+    channel:'Gabriel Ferreira', category:'Rendimento', difficulty:'Iniciante',
+    desc:'Como estruturar um plano pessoal para aumentar o rendimento — fontes de receita extra, reinvestimento e mentalidade para crescer financeiramente em Portugal.',
+    outcome:'Estruturar um plano para aumentar o rendimento disponível para poupar e investir.',
+    url:'https://www.youtube.com/watch?v=9YZoIw3s07g' },
+  { id:'b4', num:'Bónus 04', title:'Comprei Ações com €20 e Isso Mudou a Minha Vida',
+    channel:'Renda Maior · Ariana Nunes', category:'Motivação', difficulty:'Iniciante',
+    desc:'A história de como um pequeno investimento mudou a perspetiva financeira da Ariana Nunes — prova de que não precisas de muito para começar a aprender investindo.',
+    outcome:'Perceber que o tamanho do investimento inicial não importa tanto quanto a decisão de começar.',
+    url:'https://www.youtube.com/watch?v=PHACRvKuBog' },
 ];
 
 const GLOSSARY = [
-  {term:'Orçamento',def:'Plano que organiza o que ganhas e o que gastas. É a base de qualquer vida financeira saudável — sem orçamento, não há poupança consistente.'},
-  {term:'Fundo de Emergência',def:'Reserva de 3 a 6 meses de despesas guardada em local seguro e líquido. Protege-te de imprevistos sem precisares de crédito.'},
-  {term:'Juro Composto',def:'Juros sobre juros. O teu dinheiro cresce sobre si próprio — quanto mais cedo começares, mais poderoso é o efeito no longo prazo.'},
-  {term:'ETF',def:'Exchange Traded Fund. Fundo cotado em bolsa que replica um índice (ex: S&P 500) com custos baixos e diversificação automática.'},
-  {term:'DCA',def:'Dollar-Cost Averaging. Investir um valor fixo regularmente (ex: 50€/mês) independentemente do estado do mercado — reduz o risco de timing errado.'},
-  {term:'Obrigação',def:'Título de dívida. Emprestas dinheiro a um governo ou empresa e recebes juros regulares até ao vencimento. Ativo mais defensivo do que ações.'},
-  {term:'Diversificação',def:'Não pôr todos os ovos no mesmo cesto. Distribuir investimentos por vários ativos, setores e geografias reduz o risco total da carteira.'},
-  {term:'Dividendo',def:'Parte do lucro de uma empresa distribuída aos acionistas. ETFs distributivos fazem isso automaticamente a cada trimestre ou mês.'},
-  {term:'Renda Passiva',def:'Rendimento que não exige trabalho ativo — dividendos, rendas, royalties. Construída ao longo de anos de investimento consistente.'},
-  {term:'Inflação',def:'Aumento geral dos preços ao longo do tempo. Corrói o poder de compra do dinheiro parado — razão pela qual investir é necessário.'},
-  {term:'Certificados de Aforro',def:'Produto de poupança do Estado português com capital garantido. Boa opção para reserva de emergência quando as taxas de juro são favoráveis.'},
-  {term:'Portfólio / Carteira',def:'Conjunto de todos os teus investimentos — ETFs, ações, obrigações, etc. Deve ser diversificado e alinhado com o teu perfil de risco e horizonte temporal.'},
-  {term:'ETF Acumulativo',def:'ETF que reinveste automaticamente os dividendos dentro do fundo em vez de os pagar. Mais eficiente fiscalmente em Portugal para quem está a crescer a carteira.'},
-  {term:'ETF Distributivo',def:'ETF que paga dividendos diretamente para a tua conta. Útil na fase de renda passiva quando queres receber rendimento regular.'},
+  {term:'Poupança',def:'Dinheiro que guardas do teu rendimento sem gastar. A poupança é o ponto de partida — sem ela, não há investimento possível.'},
+  {term:'Orçamento',def:'Plano que organiza o que ganhas e o que gastas. Sem orçamento, o dinheiro desaparece sem explicação no fim do mês.'},
+  {term:'Fundo de Emergência',def:'Reserva de 3 a 6 meses de despesas em local seguro e líquido. Protege-te de imprevistos sem precisares de recorrer a crédito.'},
+  {term:'Dívida Boa',def:'Dívida usada para adquirir ativos que valorizam ou geram rendimento — como crédito habitação para um imóvel ou empréstimo para educação.'},
+  {term:'Dívida Má',def:'Dívida usada para financiar consumo que se desvaloriza — cartão de crédito com juros altos, crédito ao consumo para compras desnecessárias.'},
+  {term:'Juro Simples',def:'Juro calculado apenas sobre o capital inicial. Se tens 1000€ a 5% ao ano, recebes sempre 50€/ano — sem crescimento acelerado.'},
+  {term:'Juro Composto',def:'Juros sobre juros. O teu dinheiro cresce sobre si próprio — quanto mais cedo começares, mais poderoso e acelerado é o efeito no longo prazo.'},
+  {term:'Ação',def:'Fração do capital de uma empresa. Ao comprar ações, tornas-te sócio dessa empresa e podes beneficiar da sua valorização e dos seus dividendos.'},
+  {term:'Obrigação',def:'Título de dívida. Emprestas dinheiro a um governo ou empresa e recebes juros regulares até ao vencimento. Ativo mais defensivo e previsível do que ações.'},
+  {term:'ETF',def:'Exchange Traded Fund. Fundo cotado em bolsa que replica um índice com custos baixos e diversificação automática. A forma mais simples de investir em múltiplos ativos.'},
+  {term:'DCA',def:'Dollar-Cost Averaging. Investir um valor fixo regularmente independentemente do estado do mercado. Reduz o risco de investir tudo no momento errado.'},
+  {term:'Dividendo',def:'Parte do lucro distribuída pela empresa aos seus acionistas. ETFs distributivos pagam dividendos automaticamente, gerando rendimento passivo regular.'},
+  {term:'Liquidez',def:'Facilidade com que podes converter um investimento em dinheiro rapidamente. A reserva de emergência precisa de liquidez máxima.'},
+  {term:'Risco',def:'Probabilidade de perder parte ou todo o capital investido. Maior retorno potencial = maior risco. Conhecer o teu risco é fundamental antes de investir.'},
+  {term:'Diversificação',def:'Distribuir investimentos por vários ativos, setores e geografias. Reduz o risco total da carteira — se um ativo cair, os outros compensam.'},
+  {term:'Renda Passiva',def:'Rendimento que não exige trabalho ativo contínuo — dividendos, rendas de imóveis. Constrói-se ao longo de anos de investimento consistente.'},
+  {term:'Inflação',def:'Aumento geral dos preços ao longo do tempo. Corrói o poder de compra do dinheiro parado — por isso investir não é opcional, é necessário.'},
+  {term:'ETF Acumulativo',def:'ETF que reinveste automaticamente os dividendos dentro do fundo. Mais eficiente fiscalmente em Portugal para quem está a crescer a carteira.'},
+  {term:'ETF Distributivo',def:'ETF que paga dividendos diretamente para a tua conta regularmente. Útil na fase de renda passiva quando queres receber rendimento periódico.'},
+  {term:'Certificados de Aforro',def:'Produto de poupança do Estado português com capital garantido. Boa opção para reserva de emergência quando as taxas são favoráveis.'},
 ];
 
-// ═══════════════════════════════════════════════════════════════
+const ABOUT = [
+  {q:'Porque é que começa pelas bases?',a:'A maioria das pessoas que perde dinheiro a investir não é por falta de conhecimento sobre produtos — é por falta de fundamentos. Sem perceber dívida, objetivos e juro composto, qualquer produto financeiro vira uma aposta.'},
+  {q:'Porque é que a reserva vem antes de investir?',a:'Sem reserva de emergência, qualquer imprevisto obriga-te a vender investimentos no pior momento — numa queda de mercado. A proteção vem sempre antes do crescimento.'},
+  {q:'Porque é que o site é por temporadas?',a:'Cursos progressivos têm melhor retenção quando seguem uma ordem lógica. Temporadas criam expectativa, estrutura e ritmo — em vez de uma lista infinita de vídeos sem contexto.'},
+  {q:'Porque é que a renda passiva aparece mais tarde?',a:'Dividendos e rendimento passivo são fases avançadas. Entrar por aí cria expectativas irreais. Primeiro aprende-se a poupar, depois a proteger, depois a investir com método — e só depois a otimizar para rendimento.'},
+  {q:'O que ganhas no final?',a:'No final da jornada, sabes distinguir poupança, investimento e especulação; sabes criar e guardar uma reserva de emergência; percebes ETFs, obrigações e dividendos; e tens um método para investir com visão de longo prazo.'},
+  {q:'Posso fazer ao meu ritmo?',a:'Sim. O progresso fica guardado no teu navegador. Podes pausar, retomar e consultar o glossário sempre que precisares. Não há prazo, não há pressão — há um caminho claro.'},
+];
+
+// ══════════════════════════════════════════════════════════════════════
 // STATE
-// ═══════════════════════════════════════════════════════════════
-const ALL_EPS_IDS = [];
-SEASONS.forEach(s=>{
-  if(s.eps) s.eps.forEach(e=>ALL_EPS_IDS.push(e.id));
-  if(s.subSections) s.subSections.forEach(ss=>ss.eps.forEach(e=>ALL_EPS_IDS.push(e.id)));
-});
-const TOTAL = ALL_EPS_IDS.length; // 24
+// ══════════════════════════════════════════════════════════════════════
+function getAllEps(){
+  const all=[];
+  SEASONS.forEach(s=>{
+    if(s.eps) s.eps.forEach(e=>all.push(e));
+    if(s.subSections) s.subSections.forEach(ss=>ss.eps.forEach(e=>all.push(e)));
+  });
+  BONUS.forEach(e=>all.push(e));
+  return all;
+}
+const ALL_EPS = getAllEps();
+const TOTAL = SEASONS.reduce((a,s)=>{
+  if(s.eps) return a+s.eps.length;
+  return a+s.subSections.reduce((b,ss)=>b+ss.eps.length,0);
+},0); // episodes only (not bonus) for main progress
 
-let watched = new Set(JSON.parse(localStorage.getItem('jornada-v7')||'[]'));
-const save = ()=>localStorage.setItem('jornada-v7',JSON.stringify([...watched]));
-const pct = ()=>Math.round((watched.size/TOTAL)*100);
+let watched = new Set(JSON.parse(localStorage.getItem('jornada-final')||'[]'));
+const save=()=>localStorage.setItem('jornada-final',JSON.stringify([...watched]));
+const mainWatched=()=>SEASONS.reduce((a,s)=>{
+  const eps=s.eps?s.eps:s.subSections.flatMap(ss=>ss.eps);
+  return a+eps.filter(e=>watched.has(e.id)).length;
+},0);
+const pct=()=>Math.round((mainWatched()/TOTAL)*100);
 
-// ═══════════════════════════════════════════════════════════════
-// COIN
-// ═══════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════════════
+// COIN ANIMATION
+// ══════════════════════════════════════════════════════════════════════
 let wo=0;
 function animCoin(){
-  wo+=0.033;
-  const p=pct(), fh=(p/100)*202, ly=202-fh;
+  wo+=0.032;
+  const p=pct(), fh=(p/100)*200, ly=200-fh;
   const wv=(x,ph,a)=>ly+Math.sin((x/36)*Math.PI*2+wo+ph)*a;
   let d1=`M8 ${ly}`,d2=`M8 ${ly}`,d3=`M8 ${ly}`;
   for(let x=8;x<=192;x+=3){
-    d1+=` L${x} ${wv(x,0,5)}`;
-    d2+=` L${x} ${wv(x,1.4,3.8)}`;
-    d3+=` L${x} ${wv(x,2.8,2.2)}`;
+    d1+=` L${x} ${wv(x,0,5.5)}`;
+    d2+=` L${x} ${wv(x,1.4,4)}`;
+    d3+=` L${x} ${wv(x,2.8,2.5)}`;
   }
-  const b=` L192 208 L8 208 Z`;
+  const b=` L192 206 L8 206 Z`;
   [['lq1',d1],['lq2',d2],['lq3',d3]].forEach(([id,d])=>
     document.getElementById(id)?.setAttribute('d',d+b));
   document.getElementById('cPct').textContent=p+'%';
@@ -519,22 +647,22 @@ function animCoin(){
   requestAnimationFrame(animCoin);
 }
 
-// ═══════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════════════
 // UPDATE UI
-// ═══════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════════════
 function updateUI(){
-  const p=pct(), w=watched.size;
+  const p=pct(), mw=mainWatched();
   ['hFill','hPfill'].forEach(id=>document.getElementById(id).style.width=p+'%');
   document.getElementById('hPct').textContent=p+'%';
   document.getElementById('hPpct').textContent=p+'%';
   const hint=document.getElementById('hHint');
   if(p===0) hint.textContent='Começa pelo Ep.01 da Temporada 1';
   else if(p===100) hint.textContent='Jornada concluída! Parabéns.';
-  else hint.textContent=w+' de '+TOTAL+' episódios concluídos';
+  else hint.textContent=mw+' de '+TOTAL+' episódios concluídos';
   document.getElementById('finCard').className='finish-card'+(p===100?' show':'');
 
   SEASONS.forEach(s=>{
-    const allEps = s.eps ? s.eps : s.subSections.flatMap(ss=>ss.eps);
+    const allEps=s.eps?s.eps:s.subSections.flatMap(ss=>ss.eps);
     const sw=allEps.filter(e=>watched.has(e.id)).length;
     const pf=Math.round((sw/allEps.length)*100);
     const cnt=document.getElementById('cnt-'+s.id);
@@ -543,42 +671,47 @@ function updateUI(){
     if(cnt) cnt.textContent=sw+'/'+allEps.length;
     if(done) done.style.display=sw===allEps.length?'inline-block':'none';
     if(bar) bar.style.width=pf+'%';
-    allEps.forEach(ep=>{
-      const card=document.getElementById('card-'+ep.id);
-      const btn=document.getElementById('bsn-'+ep.id);
-      if(!card||!btn) return;
-      card.className='ep-card'+(watched.has(ep.id)?' done':'');
-      btn.textContent=watched.has(ep.id)?'✓ Visto':'Marcar visto';
-    });
+    allEps.forEach(ep=>updateCard(ep));
   });
-  BONUS.forEach(ep=>{
-    const card=document.getElementById('card-'+ep.id);
-    const btn=document.getElementById('bsn-'+ep.id);
-    if(!card||!btn) return;
-    card.className='ep-card'+(watched.has(ep.id)?' done':'');
-    btn.textContent=watched.has(ep.id)?'✓ Visto':'Marcar visto';
-  });
+  BONUS.forEach(ep=>updateCard(ep));
 }
 
-// ═══════════════════════════════════════════════════════════════
+function updateCard(ep){
+  const card=document.getElementById('card-'+ep.id);
+  const btn=document.getElementById('bsn-'+ep.id);
+  if(!card||!btn) return;
+  const done=watched.has(ep.id);
+  card.className='ep-card'+(done?' done':'');
+  btn.textContent=done?'✓ Visto':'Marcar visto';
+}
+
+// ══════════════════════════════════════════════════════════════════════
 // MAKE CARD
-// ═══════════════════════════════════════════════════════════════
-function makeCard(ep,color){
+// ══════════════════════════════════════════════════════════════════════
+const DIFF_CLASS={'Iniciante':'diff-init','Intermédio':'diff-inter','Avançado':'diff-avancado'};
+
+function makeCard(ep, color){
   const done=watched.has(ep.id);
   const div=document.createElement('div');
   div.className='ep-card'+(done?' done':'');
   div.id='card-'+ep.id;
-  const tagHtml=(ep.tags||[]).map(t=>`<span class="ep-tag" style="background:${color}22;color:${color}">${t}</span>`).join('');
+  const diffCls=DIFF_CLASS[ep.difficulty]||'diff-init';
   div.innerHTML=`
     <div class="ep-stripe" style="background:${color}"></div>
     <div class="ep-body">
-      <div class="ep-num">${ep.num}</div>
+      <div class="ep-meta-top">
+        <span class="ep-num">${ep.num}</span>
+        <span class="ep-diff ${diffCls}">${ep.difficulty}</span>
+      </div>
       <div class="ep-title">${ep.title}</div>
       <div class="ep-ch">${ep.channel}</div>
-      <div class="ep-tags">${tagHtml}</div>
+      <div class="ep-cats">
+        <span class="ep-cat" style="background:${color}20;color:${color}">${ep.category}</span>
+      </div>
       <div class="ep-desc">${ep.desc}</div>
+      <div class="ep-outcome"><strong>Aprendes:</strong> ${ep.outcome}</div>
       <div class="ep-btns">
-        <a class="btn-open" href="${ep.url}" target="_blank" rel="noopener">Ver ↗</a>
+        <a class="btn-ver" href="${ep.url}" target="_blank" rel="noopener">Ver ↗</a>
         <button class="btn-seen" id="bsn-${ep.id}">${done?'✓ Visto':'Marcar visto'}</button>
       </div>
     </div>`;
@@ -589,31 +722,29 @@ function makeCard(ep,color){
   return div;
 }
 
-// ═══════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════════════
 // RENDER
-// ═══════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════════════
 function render(){
   const wrap=document.getElementById('seasonsWrap');
 
   SEASONS.forEach(s=>{
-    const allEps = s.eps ? s.eps : s.subSections.flatMap(ss=>ss.eps);
+    const allEps=s.eps?s.eps:s.subSections.flatMap(ss=>ss.eps);
     const sw=allEps.filter(e=>watched.has(e.id)).length;
     const pf=Math.round((sw/allEps.length)*100);
 
     const sec=document.createElement('section');
     sec.className='sec'; sec.id='sec-'+s.id;
-
-    const hdr=document.createElement('div');
-    hdr.innerHTML=`
+    sec.innerHTML=`
       <div class="s-hdr">
-        <span class="s-badge" style="background:${s.color}22;color:${s.color};border:1px solid ${s.color}44">${s.label}</span>
+        <span class="s-badge" style="background:${s.color}20;color:${s.color};border:1px solid ${s.color}40">${s.label}</span>
         <span class="s-title">${s.title}</span>
         <span class="s-count" id="cnt-${s.id}">${sw}/${allEps.length}</span>
         <span class="s-done" id="done-${s.id}" style="display:${sw===allEps.length?'inline-block':'none'}">Concluída ✓</span>
       </div>
       <p class="s-note">${s.note}</p>
+      ${s.goal?`<p class="s-goal">Objetivo: ${s.goal}</p>`:''}
       <div class="s-progbar"><div class="s-progfill" id="spf-${s.id}" style="width:${pf}%;background:${s.color}"></div></div>`;
-    sec.appendChild(hdr);
 
     if(s.eps){
       const grid=document.createElement('div');
@@ -623,7 +754,7 @@ function render(){
     } else {
       s.subSections.forEach(ss=>{
         const lbl=document.createElement('div');
-        lbl.className='sub-label'; lbl.textContent=ss.label;
+        lbl.className='sub-lbl'; lbl.textContent=ss.label;
         sec.appendChild(lbl);
         const grid=document.createElement('div');
         grid.className='eps-grid';
@@ -631,7 +762,6 @@ function render(){
         sec.appendChild(grid);
       });
     }
-
     wrap.appendChild(sec);
   });
 
@@ -642,33 +772,44 @@ function render(){
   // Glossary
   const gg=document.getElementById('glossGrid');
   GLOSSARY.forEach(g=>{
-    const d=document.createElement('div');
-    d.className='gloss-card';
+    const d=document.createElement('div'); d.className='gloss-card';
     d.innerHTML=`<div class="gloss-term">${g.term}</div><div class="gloss-def">${g.def}</div>`;
     gg.appendChild(d);
   });
+
+  // About
+  const ag=document.getElementById('aboutGrid');
+  ABOUT.forEach(a=>{
+    const d=document.createElement('div'); d.className='about-card';
+    d.innerHTML=`<div class="about-q">${a.q}</div><div class="about-a">${a.a}</div>`;
+    ag.appendChild(d);
+  });
 }
 
-// ═══════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════════════
 // TABS
-// ═══════════════════════════════════════════════════════════════
-const ALL_SEC_IDS=['sec-s1','sec-s2','sec-s3','sec-s4','sec-s5','sec-bonus','sec-gloss'];
+// ══════════════════════════════════════════════════════════════════════
+const SEC_IDS=['sec-s1','sec-s2','sec-s3','sec-s4','sec-s5','sec-bonus','sec-gloss','sec-about'];
 document.getElementById('tabsBar').addEventListener('click',e=>{
   const btn=e.target.closest('.tab'); if(!btn) return;
   const sec=btn.dataset.sec;
   document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  ALL_SEC_IDS.forEach(id=>{
+  SEC_IDS.forEach(id=>{
     const el=document.getElementById(id); if(!el) return;
-    if(sec==='all') el.classList.remove('hidden');
-    else el.classList.toggle('hidden', id!=='sec-'+sec);
+    el.classList.toggle('hidden', sec!=='all' && id!=='sec-'+sec);
   });
+  if(sec!=='all'){
+    const target=document.getElementById('sec-'+sec);
+    if(target) setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),50);
+  }
 });
 
-// ═══════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════════════
 // INIT
-// ═══════════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════════════════
 render(); updateUI(); animCoin();
 </script>
 </body>
 </html>
+
